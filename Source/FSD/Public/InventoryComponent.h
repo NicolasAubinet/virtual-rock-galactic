@@ -133,8 +133,10 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     ARessuplyPodItem* ResupplyItem;
     
+public: // VRG: was protected, so the Liquid Courage button can equip the flask
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     AItem* PerkItem;
+protected:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     ARecallableSentryGunItem* RecallableSentryGunItem;

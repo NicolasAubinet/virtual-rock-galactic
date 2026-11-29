@@ -16,7 +16,7 @@ UCLASS(Abstract, Blueprintable)
 class FSD_API AMissionDrinkItem : public AAnimatedItem, public IRejoinListener {
     GENERATED_BODY()
 public:
-protected:
+public: // VRG: was protected, so the VR flask (Liquid Courage) can read the charges and call Server_Drink
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     UCapacityHoldingItemAggregator* Capacity;
     
@@ -82,7 +82,7 @@ public:
 
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
-protected:
+public: // VRG: was protected, so the VR flask (Liquid Courage) can read the charges and call Server_Drink
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void ServerPlayDrinkAnimation();
     
