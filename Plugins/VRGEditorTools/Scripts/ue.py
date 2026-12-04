@@ -16,6 +16,8 @@ Usage (BP = "VRUIManager" or "/Game/VRG/UI/VRUIManager"; PIN = Node.Pin):
   ue.py remove-local BP FUNCTION NAME          deletes the local and its Get/Set nodes
   ue.py add-param BP FUNCTION NAME TYPE [--as-output]   new input (or output) on an existing function
   ue.py remove-function BP FUNCTION
+  ue.py add-dispatcher BP NAME                 new event dispatcher without parameters
+  ue.py add-override BP NAME                   override a parent function with a return value (e.g. OnKeyDown)
   ue.py remove-var BP NAME                     deletes a member variable and its Get/Set nodes
   ue.py add-struct-member STRUCT NAME TYPE [--default V]   new member of a User Defined Struct
   ue.py duplicate-widget WBP WIDGET [OLD=NEW ...]  designer copy-paste of WIDGET (with children), inserted after it
@@ -170,6 +172,8 @@ def main():
     s = sub.add_parser("remove-local"); s.add_argument("bp"); s.add_argument("function"); s.add_argument("name")
     s = sub.add_parser("add-param"); s.add_argument("bp"); s.add_argument("function"); s.add_argument("name"); s.add_argument("type"); s.add_argument("--as-output", dest="as_output", action="store_true")
     s = sub.add_parser("remove-function"); s.add_argument("bp"); s.add_argument("function")
+    s = sub.add_parser("add-dispatcher"); s.add_argument("bp"); s.add_argument("name")
+    s = sub.add_parser("add-override"); s.add_argument("bp"); s.add_argument("name")
     s = sub.add_parser("remove-var"); s.add_argument("bp"); s.add_argument("name")
     s = sub.add_parser("add-struct-member"); s.add_argument("struct"); s.add_argument("name"); s.add_argument("type"); s.add_argument("--default", default="")
     s = sub.add_parser("duplicate-widget"); s.add_argument("bp"); s.add_argument("widget"); s.add_argument("renames", nargs="*")
@@ -214,6 +218,10 @@ def main():
         out = call("remove_local_variable", a.bp, a.function, a.name)
     elif c == "add-param":
         out = call("add_function_param", a.bp, a.function, a.name, a.type, a.as_output)
+    elif c == "add-dispatcher":
+        out = call("add_event_dispatcher", a.bp, a.name)
+    elif c == "add-override":
+        out = call("add_override", a.bp, a.name)
     elif c == "remove-function":
         out = call("remove_function", a.bp, a.function)
     elif c == "remove-var":

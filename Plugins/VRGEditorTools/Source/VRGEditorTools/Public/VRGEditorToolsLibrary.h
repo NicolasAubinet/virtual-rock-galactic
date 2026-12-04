@@ -46,6 +46,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "VRG Editor Tools")
 	static FString AddFunction(const FString& Blueprint, const FString& Name, const TArray<FString>& Inputs, const TArray<FString>& Outputs, bool bPure, const FString& Category);
 
+	/** Overrides a parent function that returns a value (e.g. UserWidget OnKeyDown) as a function graph, like the My Blueprint "Override" menu. Events without a return value are pasted as K2Node_Event instead. */
+	UFUNCTION(BlueprintCallable, Category = "VRG Editor Tools")
+	static FString AddOverride(const FString& Blueprint, const FString& Name);
+
+	/** New event dispatcher (multicast delegate variable) without parameters, like the My Blueprint "+ Event Dispatcher" button. */
+	UFUNCTION(BlueprintCallable, Category = "VRG Editor Tools")
+	static FString AddEventDispatcher(const FString& Blueprint, const FString& Name);
+
 	UFUNCTION(BlueprintCallable, Category = "VRG Editor Tools")
 	static FString AddMemberVariable(const FString& Blueprint, const FString& Name, const FString& Type, const FString& DefaultValue, const FString& Category);
 

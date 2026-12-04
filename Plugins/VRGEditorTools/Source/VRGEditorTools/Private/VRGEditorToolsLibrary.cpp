@@ -928,6 +928,58 @@ FString UVRGEditorToolsLibrary::GetFormatStatus()
 	return (Handler->IsCalculatingNodeSize() || Handler->HasActiveTransaction()) ? TEXT("BUSY") : TEXT("IDLE");
 }
 
+FString UVRGEditorToolsLibrary::AddOverride(const FString& Blueprint, const FString& Name)
+{
+	FCtx C;
+	if (!Resolve(C, Blueprint, FString(), true)) return Err(C.Error);
+	const FName FuncName(*Name);
+	UFunction* OverrideFunc = nullptr;
+	UClass* const OverrideFuncClass = FBlueprintEditorUtils::GetOverrideFunctionClass(C.BP, FuncName, &OverrideFunc);
+	if (!OverrideFuncClass || !OverrideFunc || !UEdGraphSchema_K2::CanKismetOverrideFunction(OverrideFunc))
+	{
+		return Err(FString::Printf(TEXT("'%s' is not an overridable function of %s's parents"), *Name, *C.BP->GetName()));
+	}
+	if (FindObject<UEdGraph>(C.BP, *Name))
+	{
+		return Err(FString::Printf(TEXT("%s already has a graph named '%s'"), *C.BP->GetName(), *Name));
+	}
+	const FScopedTransaction Transaction(LOCTEXT("AddOverride", "VRG: override function"));
+	C.BP->Modify();
+	UEdGraph* G = FBlueprintEditorUtils::CreateNewGraph(C.BP, FuncName, UEdGraph::StaticClass(), UEdGraphSchema_K2::StaticClass());
+	FBlueprintEditorUtils::AddFunctionGraph(C.BP, G, /*bIsUserCreated*/ false, OverrideFuncClass);
+	FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(C.BP);
+	return FString::Printf(TEXT("Added override %s (from %s) to %s"), *Name, *OverrideFuncClass->GetName(), *C.BP->GetName());
+}
+
+FString UVRGEditorToolsLibrary::AddEventDispatcher(const FString& Blueprint, const FString& Name)
+{
+	FCtx C;
+	if (!Resolve(C, Blueprint, FString(), true)) return Err(C.Error);
+	const TSharedPtr<INameValidatorInterface> Validator = MakeShareable(new FKismetNameValidator(C.BP));
+	if (Validator->IsValid(Name) != EValidatorResult::Ok)
+	{
+		return Err(FString::Printf(TEXT("name '%s' is invalid or already used in %s"), *Name, *C.BP->GetName()));
+	}
+	const FScopedTransaction Transaction(LOCTEXT("AddEventDispatcher", "VRG: add event dispatcher"));
+	C.BP->Modify();
+	FEdGraphPinType DelegateType;
+	DelegateType.PinCategory = UEdGraphSchema_K2::PC_MCDelegate;
+	if (!FBlueprintEditorUtils::AddMemberVariable(C.BP, FName(*Name), DelegateType))
+	{
+		return Err(TEXT("could not add the delegate variable"));
+	}
+	const UEdGraphSchema_K2* K2Schema = GetDefault<UEdGraphSchema_K2>();
+	UEdGraph* G = FBlueprintEditorUtils::CreateNewGraph(C.BP, FName(*Name), UEdGraph::StaticClass(), UEdGraphSchema_K2::StaticClass());
+	G->bEditable = false;
+	K2Schema->CreateDefaultNodesForGraph(*G);
+	K2Schema->CreateFunctionGraphTerminators(*G, (UClass*)nullptr);
+	K2Schema->AddExtraFunctionFlags(G, (FUNC_BlueprintCallable | FUNC_BlueprintEvent | FUNC_Public));
+	K2Schema->MarkFunctionEntryAsEditable(G, true);
+	C.BP->DelegateSignatureGraphs.Add(G);
+	FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(C.BP);
+	return FString::Printf(TEXT("Added event dispatcher %s to %s"), *Name, *C.BP->GetName());
+}
+
 FString UVRGEditorToolsLibrary::RemoveFunction(const FString& Blueprint, const FString& Function)
 {
 	FCtx C;
