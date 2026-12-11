@@ -53,8 +53,10 @@ protected:
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FChangeParticleCannonTargetSound ChangeTargetSoundDelegate;
     
+public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     UDamageComponent* Damage;
+protected:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     UReflectionHitscanComponent* HitscanComponent;
@@ -167,11 +169,15 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool IsNewDecalBeam;
     
+public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float ProjectionModuleDamage;
+protected:
     
+public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UTerrainType* PlatformTerrainType;
+protected:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_BoostActive, meta=(AllowPrivateAccess=true))
     bool BoostActive;
@@ -218,8 +224,10 @@ protected:
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void Server_SetBeamActive(bool inIsBeamActive);
     
+public:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void Server_ExplodePlatform(FVector Location);
+protected:
     
     UFUNCTION(BlueprintCallable)
     void OnTargetKilled(AActor* Target, UFSDPhysicalMaterial* PhysMat, bool wasDirectHit);
