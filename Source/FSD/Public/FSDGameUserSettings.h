@@ -505,6 +505,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void SetSprintMode(ESprintMode InMode);
     
+    UFUNCTION(BlueprintCallable)
+    void SetAutoSprintStickThreshold(float InThreshold);
+    
     // Removed in Season 7; kept so disconnected pre-Season-7 nodes still compile
     UFUNCTION(BlueprintCallable)
     void SetUseHoldToRun(bool NewUseHoldToRun);
@@ -814,6 +817,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     ESprintMode GetSprintMode() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    float GetAutoSprintStickThreshold() const;
     
     // Removed in Season 7; kept so disconnected pre-Season-7 nodes still compile
     UFUNCTION(BlueprintCallable, BlueprintPure)

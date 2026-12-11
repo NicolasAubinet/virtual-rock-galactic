@@ -182,6 +182,9 @@ void UFSDGameUserSettings::SetStaticResolutionScale(float percentage) {
 void UFSDGameUserSettings::SetSprintMode(ESprintMode InMode) {
 }
 
+void UFSDGameUserSettings::SetAutoSprintStickThreshold(float InThreshold) {
+}
+
 void UFSDGameUserSettings::SetUseHoldToRun(bool NewUseHoldToRun) {
 }
 
@@ -516,6 +519,10 @@ float UFSDGameUserSettings::GetStaticResolutionScale() {
 
 ESprintMode UFSDGameUserSettings::GetSprintMode() const {
     return ESprintMode::PressToSprint;
+}
+
+float UFSDGameUserSettings::GetAutoSprintStickThreshold() const {
+    return 0.0f;
 }
 
 bool UFSDGameUserSettings::GetUseHoldToRun() const {
