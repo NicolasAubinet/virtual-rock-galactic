@@ -6,19 +6,19 @@
 		"/actions/main": {
 			"sources": [
 				{
-					"mode": "trigger",
+					"mode": "grab",
 					"path": "/user/hand/left/input/grip",
 					"inputs": {
-						"click": {
+						"grab": {
 							"output": "/actions/main/in/LeftGrip"
 						}
 					}
 				},
 				{
-					"mode": "trigger",
+					"mode": "grab",
 					"path": "/user/hand/right/input/grip",
 					"inputs": {
-						"click": {
+						"grab": {
 							"output": "/actions/main/in/RightGrip"
 						}
 					}
